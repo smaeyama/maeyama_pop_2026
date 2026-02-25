@@ -1,5 +1,6 @@
 # maeyama_pop_2026
-Data depicted in figures of S. Maeyama, submitted to Physics of Plasmas (2026)
+Data depicted in figures of S. Maeyama, submitted to Physics of Plasmas (2026)  
+[![DOI](https://zenodo.org/badge/1166321535.svg)](https://doi.org/10.5281/zenodo.18767152)
 
 | Manuscript figure number | Source PDF file | Description                                                  |
 | ------------------------ | --------------- | ------------------------------------------------------------ |
