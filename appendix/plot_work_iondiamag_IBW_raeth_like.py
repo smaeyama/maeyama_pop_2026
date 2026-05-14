@@ -8,6 +8,7 @@ import pickle
 from pathlib import Path
 
 APPENDIX_DIR = Path(__file__).resolve().parent
+REPO_ROOT = APPENDIX_DIR.parent
 DATA_DIR = APPENDIX_DIR / "data"
 PDF_DIR = APPENDIX_DIR / "pdf"
 DATA_PREFIX = "work_iondiamag_IBW_raeth_like"
@@ -59,6 +60,8 @@ def should_plot_growth_rate(electron_model: str, harmonic: int, branch: dict) ->
 
 
 def main() -> None:
+    plt.style.use(REPO_ROOT / "nature_style.txt")
+
     results = {key: load_pickle(path) for key, path in DATA_PATHS.items()}
     settings = results[ELECTRON_ORDER[0]]["settings"]
 
@@ -68,7 +71,7 @@ def main() -> None:
         2,
         len(ELECTRON_ORDER),
         figsize=(7.4, 4.6),
-        dpi=300,
+        dpi=600,
         sharex="col",
         sharey="row",
         squeeze=False,
@@ -132,7 +135,7 @@ def main() -> None:
         y=0.995,
     )
     fig.tight_layout()
-    fig.savefig(PDF_PATH, dpi=300, bbox_inches="tight")
+    fig.savefig(PDF_PATH, dpi=600, bbox_inches="tight")
     plt.close(fig)
 
     print(f"Wrote {PDF_PATH}")

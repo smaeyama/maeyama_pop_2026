@@ -3,8 +3,17 @@
 
 from __future__ import annotations
 
+import os
 import pickle
 from pathlib import Path
+
+APPENDIX_DIR = Path(__file__).resolve().parent
+REPO_ROOT = APPENDIX_DIR.parent
+DATA_PATH = APPENDIX_DIR / "data" / "slices_around_EP.pkl"
+PDF_PATH = APPENDIX_DIR / "pdf" / "slices_around_EP.pdf"
+
+os.environ.setdefault("MPLCONFIGDIR", str(Path("/tmp") / "matplotlib-cache"))
+os.environ.setdefault("XDG_CACHE_HOME", str(Path("/tmp") / "matplotlib-cache"))
 
 import matplotlib
 
@@ -12,11 +21,6 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-
-APPENDIX_DIR = Path(__file__).resolve().parent
-REPO_ROOT = APPENDIX_DIR.parent
-DATA_PATH = APPENDIX_DIR / "data" / "slices_around_EP.pkl"
-PDF_PATH = APPENDIX_DIR / "pdf" / "slices_around_EP.pdf"
 
 
 def model_roots(ky: np.ndarray, kl: np.ndarray, data: dict) -> tuple[np.ndarray, np.ndarray]:
@@ -42,8 +46,8 @@ def scatter_roots(ax, x: np.ndarray, omega_0: np.ndarray, omega_1: np.ndarray, p
 def plot_model(ax, x: np.ndarray, omega_plus: np.ndarray, omega_minus: np.ndarray, part: str) -> None:
     y_plus = omega_plus.real if part == "real" else omega_plus.imag
     y_minus = omega_minus.real if part == "real" else omega_minus.imag
-    ax.plot(x, y_plus, c="C01", label=r"Model $\omega_+$")
-    ax.plot(x, y_minus, "--", c="C02", label=r"Model $\omega_-$")
+    ax.plot(x, y_plus, c="C1", label=r"Model $\omega_+$")
+    ax.plot(x, y_minus, "--", c="C2", label=r"Model $\omega_-$")
 
 
 def main() -> None:
@@ -65,7 +69,7 @@ def main() -> None:
 
     PDF_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-    fig = plt.figure(figsize=(6, 4.2), dpi=150)
+    fig = plt.figure(figsize=(6, 4.2), dpi=600)
 
     ax1 = fig.add_subplot(2, 2, 1)
     scatter_roots(ax1, kl_scan, ky_fixed["omega_0"], ky_fixed["omega_1"], "real")

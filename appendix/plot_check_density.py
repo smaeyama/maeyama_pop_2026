@@ -3,19 +3,23 @@
 
 from __future__ import annotations
 
+import os
 import pickle
 from pathlib import Path
+
+APPENDIX_DIR = Path(__file__).resolve().parent
+REPO_ROOT = APPENDIX_DIR.parent
+DATA_PATH = APPENDIX_DIR / "data" / "check_density.pkl"
+PDF_PATH = APPENDIX_DIR / "pdf" / "check_density.pdf"
+
+os.environ.setdefault("MPLCONFIGDIR", str(Path("/tmp") / "matplotlib-cache"))
+os.environ.setdefault("XDG_CACHE_HOME", str(Path("/tmp") / "matplotlib-cache"))
 
 import matplotlib
 
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt  # noqa: E402
-
-APPENDIX_DIR = Path(__file__).resolve().parent
-REPO_ROOT = APPENDIX_DIR.parent
-DATA_PATH = APPENDIX_DIR / "data" / "check_density.pkl"
-PDF_PATH = APPENDIX_DIR / "pdf" / "check_density.pdf"
 
 
 def load_data(path: Path = DATA_PATH) -> dict:
@@ -34,7 +38,7 @@ def plot_check_density(data: dict, output_path: Path = PDF_PATH) -> None:
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    fig = plt.figure(figsize=(4, 3), dpi=150)
+    fig = plt.figure(figsize=(3.2, 2.4), dpi=600)
     ax = fig.add_subplot(111)
     ax.plot(omega.real, electron.real, "-")
     ax.plot(omega.real, ion.real, "--")
@@ -44,7 +48,8 @@ def plot_check_density(data: dict, output_path: Path = PDF_PATH) -> None:
             r"Re[$-e n_\mathrm{e}(\omega)$]",
             r"Re[$e n_\mathrm{i}(\omega)$]",
             r"Re[$D(\omega)$]",
-        ]
+        ],
+        loc="lower right"
     )
     ax.set_xlabel(
         r"Real frequency $\mathrm{Re}[\omega]$"
@@ -52,7 +57,7 @@ def plot_check_density(data: dict, output_path: Path = PDF_PATH) -> None:
         + f"{ibw_root.imag:.2f}"
         + " fixed)"
     )
-    ax.set_ylabel(r"Real part of dispersion relation $D(\omega)$")
+    ax.set_ylabel(r"Real part of dispersion relation")
     ax.set_xlim(omega.real.min(), omega.real.max())
     ax.axhline(0, c="k", lw=0.5)
     fig.savefig(output_path, dpi=600, bbox_inches="tight")
